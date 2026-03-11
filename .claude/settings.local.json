@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(npx --yes create-vite@latest dayo-temp --template react)",
+      "Bash(cp -r dayo-temp/* dayo-temp/.* .)",
+      "Bash(rm -rf dayo-temp)",
+      "Bash(npm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where npm.cmd)",
+      "Bash(ls \"/c/Users/brend/Desktop/PlaySpace Games/Emoji Journal/node_modules/.bin/vite\"*)"
+    ]
+  }
+}
