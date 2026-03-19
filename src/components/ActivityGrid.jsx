@@ -25,13 +25,8 @@ export default function ActivityGrid({ selected, onToggle }) {
   }
 
   function handleKeyDown(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      handleAddCustom()
-    } else if (e.key === 'Escape') {
-      setShowInput(false)
-      setCustomName('')
-    }
+    if (e.key === 'Enter') { e.preventDefault(); handleAddCustom() }
+    else if (e.key === 'Escape') { setShowInput(false); setCustomName('') }
   }
 
   return (
@@ -46,13 +41,13 @@ export default function ActivityGrid({ selected, onToggle }) {
               className="transition-all"
               style={{
                 height: 36,
-                padding: '0 14px',
-                borderRadius: 20,
-                border: `1.5px solid ${isSelected ? PS.pink : PS.border}`,
-                background: isSelected ? PS.pinkLight : PS.warmWhite,
+                padding: '0 16px',
+                borderRadius: PS.btnRadius,
+                border: `1.5px solid ${isSelected ? PS.mauve : PS.grayBorder}`,
+                background: isSelected ? PS.mauve : PS.white,
                 fontSize: 13,
                 cursor: 'pointer',
-                color: isSelected ? PS.plum : PS.textSecondary,
+                color: isSelected ? PS.white : PS.textSecondary,
                 fontWeight: isSelected ? 500 : 400,
               }}
             >
@@ -66,9 +61,9 @@ export default function ActivityGrid({ selected, onToggle }) {
             className="transition-all"
             style={{
               height: 36,
-              padding: '0 14px',
-              borderRadius: 20,
-              border: `2px dashed ${PS.mauveLight}`,
+              padding: '0 16px',
+              borderRadius: PS.btnRadius,
+              border: `1.5px dashed ${PS.mauveLight}`,
               background: 'transparent',
               fontSize: 13,
               cursor: 'pointer',
@@ -83,37 +78,24 @@ export default function ActivityGrid({ selected, onToggle }) {
       {showInput && (
         <div className="flex items-center gap-2 justify-center animate-fade-in">
           <input
-            type="text"
-            value={customName}
+            type="text" value={customName}
             onChange={(e) => setCustomName(e.target.value.slice(0, 30))}
             onKeyDown={handleKeyDown}
-            placeholder="Activity name..."
-            maxLength={30}
-            autoFocus
-            className="px-3 py-1.5 rounded-lg text-sm focus:outline-none w-40"
-            style={{
-              border: `1.5px solid ${PS.border}`,
-              background: PS.cream,
-              color: PS.textPrimary,
-            }}
-            onFocus={(e) => (e.target.style.borderColor = PS.pink)}
-            onBlur={(e) => (e.target.style.borderColor = PS.border)}
+            placeholder="Activity name..." maxLength={30} autoFocus
+            className="px-3 py-1.5 rounded-full text-sm focus:outline-none w-40"
+            style={{ border: `1.5px solid ${PS.grayBorder}`, color: PS.textPrimary }}
+            onFocus={(e) => (e.target.style.borderColor = PS.mauve)}
+            onBlur={(e) => (e.target.style.borderColor = PS.grayBorder)}
           />
           <button
-            onClick={handleAddCustom}
-            disabled={!customName.trim()}
-            className="px-3 py-1.5 rounded-lg text-sm font-medium text-white transition disabled:opacity-40"
-            style={{ background: PS.pink }}
-          >
-            Add
-          </button>
+            onClick={handleAddCustom} disabled={!customName.trim()}
+            className="px-4 py-1.5 rounded-full text-sm font-medium text-white transition disabled:opacity-40"
+            style={{ background: PS.mauve }}
+          >Add</button>
           <button
             onClick={() => { setShowInput(false); setCustomName('') }}
-            className="px-2 py-1.5 rounded-lg text-sm transition"
-            style={{ color: PS.textMuted }}
-          >
-            ✕
-          </button>
+            className="px-2 py-1.5 text-sm" style={{ color: PS.textMuted }}
+          >✕</button>
         </div>
       )}
     </div>

@@ -14,64 +14,63 @@ function Header({ isMobile }) {
       className="sticky top-0 z-50 flex items-center justify-between"
       style={{
         padding: isMobile ? '12px 16px' : '14px 40px',
-        background: `${PS.warmWhite}E6`,
+        background: 'rgba(255,255,255,0.93)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: `1px solid ${PS.border}`,
+        borderBottom: `1px solid ${PS.grayBorder}`,
       }}
     >
-      {/* Logo */}
       <div className="flex items-center gap-2.5">
         <div
-          className="w-9 h-9 rounded-full flex items-center justify-center text-white font-semibold text-lg"
-          style={{ background: `linear-gradient(135deg, ${PS.pink}, ${PS.plum})` }}
+          className="flex items-center gap-1"
         >
-          P
+          <div className="flex gap-0.5">
+            <div className="w-4 h-4 rounded-sm" style={{ background: PS.mauve }} />
+            <div className="w-4 h-4 rounded-sm" style={{ background: PS.mauveLight }} />
+          </div>
         </div>
-        <span className="text-lg font-semibold" style={{ color: PS.plum, letterSpacing: '-0.3px' }}>
-          PlaySpace{' '}
-          <span className="font-normal" style={{ color: PS.mauve }}>Journal</span>
+        <span className="text-lg font-medium italic" style={{ color: PS.navyLight }}>
+          PlaySpace
+        </span>
+        <span className="text-lg font-light" style={{ color: PS.textSecondary }}>
+          Journal
         </span>
       </div>
 
-      {/* Desktop nav */}
       <div className="flex items-center gap-6">
         {!isMobile && (
           <nav className="flex gap-1">
             {[
-              { to: '/', icon: '📝', label: 'Journal' },
-              { to: '/history', icon: '📅', label: 'History' },
-              { to: '/stats', icon: '📊', label: 'Insights' },
-              { to: '/settings', icon: '⚙️', label: 'Settings' },
+              { to: '/', label: 'Journal' },
+              { to: '/history', label: 'History' },
+              { to: '/stats', label: 'Insights' },
+              { to: '/settings', label: 'Settings' },
             ].map((tab) => (
               <NavLink
                 key={tab.to}
                 to={tab.to}
                 end={tab.to === '/'}
-                className="flex flex-col items-center gap-0.5 px-4 py-2 rounded-xl transition-all"
+                className="px-4 py-2 rounded-full text-sm transition-all"
                 style={({ isActive }) => ({
-                  color: isActive ? PS.pink : PS.textMuted,
+                  color: isActive ? PS.white : PS.textSecondary,
+                  background: isActive ? PS.mauve : 'transparent',
+                  fontWeight: isActive ? 500 : 400,
                 })}
               >
-                {({ isActive }) => (
-                  <>
-                    <span className="text-xl" style={{ opacity: isActive ? 1 : 0.45 }}>{tab.icon}</span>
-                    <span className="text-xs font-medium">{tab.label}</span>
-                  </>
-                )}
+                {tab.label}
               </NavLink>
             ))}
           </nav>
         )}
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center text-lg cursor-pointer"
+        <button
+          className="text-sm font-medium px-5 py-2 rounded-full transition"
           style={{
-            background: `linear-gradient(135deg, ${PS.peach}, ${PS.pinkLight})`,
-            border: `2px solid ${PS.border}`,
+            background: PS.mauve,
+            color: PS.white,
           }}
         >
-          🧒
-        </div>
+          Sign up
+        </button>
       </div>
     </header>
   )

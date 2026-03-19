@@ -12,15 +12,15 @@ export default function MoodPicker({ selected, onSelect }) {
             onClick={() => onSelect(mood.value)}
             className="flex flex-col items-center justify-center gap-1.5"
             style={{
-              width: 72,
-              height: 88,
+              width: 76,
+              height: 90,
               borderRadius: 16,
-              border: isActive ? `3px solid ${mood.ring}` : `2px solid ${PS.border}`,
-              background: isActive ? mood.color : PS.warmWhite,
-              transform: isActive ? 'scale(1.1)' : 'scale(1)',
-              boxShadow: isActive ? `0 4px 20px ${mood.accent}40` : 'none',
+              border: isActive ? `3px solid ${mood.ring}` : `1.5px solid ${PS.grayBorder}`,
+              background: isActive ? mood.color : PS.offWhite,
+              transform: isActive ? 'scale(1.08)' : 'scale(1)',
+              boxShadow: isActive ? `0 4px 16px ${mood.accent}35` : 'none',
               cursor: 'pointer',
-              transition: 'all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
+              transition: 'all 0.2s ease',
               padding: 0,
             }}
           >
