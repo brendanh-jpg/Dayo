@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ACTIVITIES } from '../lib/constants'
+import { PS } from '../lib/theme'
 import { getCustomActivities, saveCustomActivity } from '../lib/storage'
 
 export default function ActivityGrid({ selected, onToggle }) {
@@ -13,7 +14,6 @@ export default function ActivityGrid({ selected, onToggle }) {
     const trimmed = customName.trim()
     if (!trimmed) return
     if (allActivities.includes(trimmed)) {
-      // Already exists — just select it
       if (!selected.includes(trimmed)) onToggle(trimmed)
     } else {
       saveCustomActivity(trimmed)
@@ -43,11 +43,18 @@ export default function ActivityGrid({ selected, onToggle }) {
             <button
               key={activity}
               onClick={() => onToggle(activity)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
-                isSelected
-                  ? 'bg-teal-500 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+              className="transition-all"
+              style={{
+                height: 36,
+                padding: '0 14px',
+                borderRadius: 20,
+                border: `1.5px solid ${isSelected ? PS.pink : PS.border}`,
+                background: isSelected ? PS.pinkLight : PS.warmWhite,
+                fontSize: 13,
+                cursor: 'pointer',
+                color: isSelected ? PS.plum : PS.textSecondary,
+                fontWeight: isSelected ? 500 : 400,
+              }}
             >
               {activity}
             </button>
@@ -56,7 +63,17 @@ export default function ActivityGrid({ selected, onToggle }) {
         {!showInput && (
           <button
             onClick={() => setShowInput(true)}
-            className="px-3 py-1.5 rounded-full text-sm font-medium border-2 border-dashed border-slate-300 text-slate-400 hover:border-teal-400 hover:text-teal-500 transition-all"
+            className="transition-all"
+            style={{
+              height: 36,
+              padding: '0 14px',
+              borderRadius: 20,
+              border: `2px dashed ${PS.mauveLight}`,
+              background: 'transparent',
+              fontSize: 13,
+              cursor: 'pointer',
+              color: PS.textMuted,
+            }}
           >
             + Custom
           </button>
@@ -73,18 +90,27 @@ export default function ActivityGrid({ selected, onToggle }) {
             placeholder="Activity name..."
             maxLength={30}
             autoFocus
-            className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent w-40"
+            className="px-3 py-1.5 rounded-lg text-sm focus:outline-none w-40"
+            style={{
+              border: `1.5px solid ${PS.border}`,
+              background: PS.cream,
+              color: PS.textPrimary,
+            }}
+            onFocus={(e) => (e.target.style.borderColor = PS.pink)}
+            onBlur={(e) => (e.target.style.borderColor = PS.border)}
           />
           <button
             onClick={handleAddCustom}
             disabled={!customName.trim()}
-            className="px-3 py-1.5 rounded-lg bg-teal-500 text-white text-sm font-medium hover:bg-teal-600 transition disabled:opacity-40"
+            className="px-3 py-1.5 rounded-lg text-sm font-medium text-white transition disabled:opacity-40"
+            style={{ background: PS.pink }}
           >
             Add
           </button>
           <button
             onClick={() => { setShowInput(false); setCustomName('') }}
-            className="px-2 py-1.5 rounded-lg text-slate-400 hover:text-slate-600 text-sm transition"
+            className="px-2 py-1.5 rounded-lg text-sm transition"
+            style={{ color: PS.textMuted }}
           >
             ✕
           </button>

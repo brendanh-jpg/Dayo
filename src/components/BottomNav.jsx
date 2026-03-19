@@ -1,31 +1,43 @@
 import { NavLink } from 'react-router-dom'
+import { PS } from '../lib/theme'
 
 const tabs = [
-  { to: '/', label: 'Today', icon: '📝' },
+  { to: '/', label: 'Journal', icon: '📝' },
   { to: '/history', label: 'History', icon: '📅' },
-  { to: '/stats', label: 'Stats', icon: '📊' },
+  { to: '/stats', label: 'Insights', icon: '📊' },
   { to: '/settings', label: 'Settings', icon: '⚙️' },
 ]
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-50">
-      <div className="max-w-[430px] mx-auto flex">
-        {tabs.map((tab) => (
-          <NavLink
-            key={tab.to}
-            to={tab.to}
-            className={({ isActive }) =>
-              `flex-1 flex flex-col items-center py-2 text-xs font-medium transition-colors ${
-                isActive ? 'text-teal-600' : 'text-slate-400'
-              }`
-            }
-          >
-            <span className="text-xl mb-0.5">{tab.icon}</span>
-            {tab.label}
-          </NavLink>
-        ))}
-      </div>
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-50 flex justify-around"
+      style={{
+        background: `${PS.warmWhite}F2`,
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: `1px solid ${PS.border}`,
+        padding: '6px 0 env(safe-area-inset-bottom, 8px)',
+      }}
+    >
+      {tabs.map((tab) => (
+        <NavLink
+          key={tab.to}
+          to={tab.to}
+          end={tab.to === '/'}
+          className="flex flex-col items-center gap-0.5 px-4 py-2 rounded-xl transition-all"
+          style={({ isActive }) => ({
+            color: isActive ? PS.pink : PS.textMuted,
+          })}
+        >
+          {({ isActive }) => (
+            <>
+              <span className="text-xl" style={{ opacity: isActive ? 1 : 0.45 }}>{tab.icon}</span>
+              <span className="text-xs" style={{ fontWeight: isActive ? 600 : 400 }}>{tab.label}</span>
+            </>
+          )}
+        </NavLink>
+      ))}
     </nav>
   )
 }

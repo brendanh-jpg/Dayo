@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { getEntryById, updateEntry, deleteEntry } from '../lib/storage'
 import { getMood } from '../lib/constants'
+import { PS } from '../lib/theme'
 import MoodPicker from '../components/MoodPicker'
 import ActivityGrid from '../components/ActivityGrid'
 import ActivityChips from '../components/ActivityChips'
 import NoteInput from '../components/NoteInput'
 
-export default function EntryDetail() {
+export default function EntryDetail({ isMobile }) {
   const { id } = useParams()
   const navigate = useNavigate()
   const [entry, setEntry] = useState(null)
@@ -73,41 +74,54 @@ export default function EntryDetail() {
   })
 
   return (
-    <div className="px-4 py-6 space-y-4">
-      <button onClick={() => navigate('/history')} className="text-sm text-teal-600 font-medium">
+    <div style={{ padding: isMobile ? '24px 16px' : '32px 0', maxWidth: 600 }} className="space-y-5">
+      <button
+        onClick={() => navigate('/history')}
+        className="text-sm font-medium"
+        style={{ color: PS.pink }}
+      >
         ← Back to History
       </button>
 
       <div>
-        <h1 className="text-lg font-bold text-slate-800">{dateLabel}</h1>
-        <p className="text-sm text-slate-400">{timeLabel}</p>
+        <h1 className="text-lg font-semibold" style={{ color: PS.plum }}>{dateLabel}</h1>
+        <p className="text-sm" style={{ color: PS.textMuted }}>{timeLabel}</p>
       </div>
 
       {editing ? (
-        <div className="bg-white rounded-2xl p-6 shadow-sm space-y-6">
+        <div
+          className="rounded-2xl p-6 space-y-6"
+          style={{ background: PS.warmWhite, border: `1.5px solid ${PS.border}` }}
+        >
           <div>
-            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">Mood</h2>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-3 text-center" style={{ color: PS.mauve }}>
+              Mood
+            </div>
             <MoodPicker selected={mood} onSelect={setMood} />
           </div>
-          <div className="border-t border-slate-100" />
+          <div style={{ height: 1, background: PS.border }} />
           <div>
-            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">Activities</h2>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-3 text-center" style={{ color: PS.mauve }}>
+              Activities
+            </div>
             <ActivityGrid selected={selectedNames} onToggle={toggleActivity} />
           </div>
           {activities.length > 0 && (
             <>
-              <div className="border-t border-slate-100" />
+              <div style={{ height: 1, background: PS.border }} />
               <div>
-                <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">
-                  Activity notes <span className="normal-case text-slate-300">(tap ✎ to add)</span>
-                </h2>
+                <div className="text-xs font-semibold uppercase tracking-wider mb-3 text-center" style={{ color: PS.mauve }}>
+                  Activity notes <span className="normal-case font-normal" style={{ color: PS.textMuted }}>(tap ✎ to add)</span>
+                </div>
                 <ActivityChips activities={activities} onUpdateNote={updateActivityNote} />
               </div>
             </>
           )}
-          <div className="border-t border-slate-100" />
+          <div style={{ height: 1, background: PS.border }} />
           <div>
-            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">General note</h2>
+            <div className="text-xs font-semibold uppercase tracking-wider mb-3 text-center" style={{ color: PS.mauve }}>
+              General note
+            </div>
             <NoteInput value={note} onChange={setNote} />
           </div>
           <div className="flex gap-3">
@@ -118,7 +132,8 @@ export default function EntryDetail() {
                 setNote(entry.note)
                 setEditing(false)
               }}
-              className="flex-1 py-3 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
+              className="flex-1 py-3 rounded-xl font-semibold transition"
+              style={{ background: PS.pinkPale, color: PS.textSecondary }}
             >
               Cancel
             </button>
@@ -126,23 +141,30 @@ export default function EntryDetail() {
               onClick={handleSave}
               disabled={!mood}
               className="flex-1 py-3 rounded-xl font-semibold text-white transition disabled:opacity-40"
-              style={{ backgroundColor: mood ? getMood(mood).color : '#94a3b8' }}
+              style={{ background: mood ? `linear-gradient(135deg, ${PS.pink}, ${PS.plum})` : PS.mauveLight }}
             >
               Save
             </button>
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl p-6 shadow-sm space-y-4 text-center">
+        <div
+          className="rounded-2xl p-6 space-y-4 text-center"
+          style={{ background: PS.warmWhite, border: `1.5px solid ${PS.border}` }}
+        >
           <div className="text-5xl">{moodData?.emoji}</div>
-          <p className="font-semibold text-lg" style={{ color: moodData?.color }}>
+          <p className="font-semibold text-lg" style={{ color: moodData?.ring }}>
             {moodData?.label}
           </p>
           {activities.length > 0 && (
             <div className="space-y-2">
               <div className="flex flex-wrap gap-2 justify-center">
                 {activities.map((a) => (
-                  <span key={a.name} className="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-600">
+                  <span
+                    key={a.name}
+                    className="px-3 py-1 rounded-full text-sm"
+                    style={{ background: PS.pinkLight, color: PS.plum }}
+                  >
                     {a.name}
                   </span>
                 ))}
@@ -150,27 +172,33 @@ export default function EntryDetail() {
               {activities.some((a) => a.note) && (
                 <div className="space-y-1 text-left mt-3">
                   {activities.filter((a) => a.note).map((a) => (
-                    <div key={a.name} className="bg-slate-50 rounded-lg px-3 py-2">
-                      <span className="text-xs font-medium text-teal-600">{a.name}</span>
-                      <p className="text-sm text-slate-500">{a.note}</p>
+                    <div
+                      key={a.name}
+                      className="rounded-lg px-3 py-2"
+                      style={{ background: PS.pinkPale }}
+                    >
+                      <span className="text-xs font-medium" style={{ color: PS.pink }}>{a.name}</span>
+                      <p className="text-sm" style={{ color: PS.textSecondary }}>{a.note}</p>
                     </div>
                   ))}
                 </div>
               )}
             </div>
           )}
-          {note && <p className="text-sm text-slate-500 italic">"{note}"</p>}
+          {note && <p className="text-sm italic" style={{ color: PS.textSecondary }}>"{note}"</p>}
 
           <div className="flex gap-3 pt-2">
             <button
               onClick={() => setEditing(true)}
-              className="flex-1 py-2.5 rounded-xl font-semibold bg-teal-500 text-white hover:bg-teal-600 transition"
+              className="flex-1 py-2.5 rounded-xl font-semibold text-white transition"
+              style={{ background: PS.pink }}
             >
               Edit
             </button>
             <button
               onClick={() => setShowDelete(true)}
-              className="flex-1 py-2.5 rounded-xl font-semibold bg-red-50 text-red-500 hover:bg-red-100 transition"
+              className="flex-1 py-2.5 rounded-xl font-semibold transition"
+              style={{ background: PS.coral, color: PS.coralDeep }}
             >
               Delete
             </button>
@@ -180,21 +208,26 @@ export default function EntryDetail() {
 
       {showDelete && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full space-y-4">
-            <h3 className="font-bold text-slate-800 text-center">Delete Entry?</h3>
-            <p className="text-sm text-slate-500 text-center">
+          <div
+            className="rounded-2xl p-6 max-w-sm w-full space-y-4 animate-fade-in"
+            style={{ background: PS.warmWhite }}
+          >
+            <h3 className="font-bold text-center" style={{ color: PS.plum }}>Delete Entry?</h3>
+            <p className="text-sm text-center" style={{ color: PS.textSecondary }}>
               This will permanently remove this entry. This cannot be undone.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDelete(false)}
-                className="flex-1 py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
+                className="flex-1 py-2.5 rounded-xl font-semibold transition"
+                style={{ background: PS.pinkPale, color: PS.textSecondary }}
               >
                 Cancel
               </button>
               <button
                 onClick={handleDelete}
-                className="flex-1 py-2.5 rounded-xl font-semibold bg-red-500 text-white hover:bg-red-600 transition"
+                className="flex-1 py-2.5 rounded-xl font-semibold text-white transition"
+                style={{ background: PS.coralDeep }}
               >
                 Delete
               </button>
